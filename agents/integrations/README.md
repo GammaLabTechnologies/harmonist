@@ -15,6 +15,7 @@ supported agentic coding tools.
 - **[Aider](#aider)** — `CONVENTIONS.md` in `aider/`
 - **[Windsurf](#windsurf)** — `.windsurfrules` in `windsurf/`
 - **[Kimi Code](#kimi-code)** — YAML agent specs in `kimi/`
+- **[Floo](#floo)** — remote MCP server in `floo/` for deploying and running apps
 
 ## Quick Install
 
@@ -212,3 +213,20 @@ kimi --agent-file ~/.config/kimi/agents/frontend-developer/agent.yaml \
 ```
 
 See [kimi/README.md](kimi/README.md) for details.
+
+---
+
+## Floo
+
+Floo is not an agent host, so there are no converted agent files to install.
+It is a remote MCP server (Streamable HTTP at `https://api.getfloo.com/mcp`,
+OAuth or `Authorization: Bearer` with your `FLOO_KEY`) that agents connect to
+in order to deploy and run the apps they build: hosting, Postgres, auth,
+scheduled jobs, and storage, plus isolated sandboxes.
+
+```bash
+export FLOO_KEY=<your-floo-api-key>
+./integrations/floo/setup.sh
+```
+
+See [floo/README.md](floo/README.md) for details.
